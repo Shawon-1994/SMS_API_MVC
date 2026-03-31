@@ -1,0 +1,22 @@
+﻿@model InterviewMVC.Models.EntityModels.Student
+
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h5>❌ Delete Student</h5>
+    </div>
+    <div class="card-body">
+        <p>Are you sure you want to delete <strong>@Model.Name</strong>?</p>
+
+        <form asp-action="DeleteConfirmed" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">
+                <i class="fa fa-trash"></i> Delete
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

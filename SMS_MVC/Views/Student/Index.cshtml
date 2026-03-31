@@ -1,0 +1,52 @@
+﻿@using InterviewMVC.Models.ViewModels
+@model List<StudentDtos>
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">🎓 Student List</h5>
+        <a asp-action="Create" class="btn btn-primary btn-sm">
+            <i class="fa fa-plus"></i> Add Student
+        </a>
+    </div>
+
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Department</th>
+                <th class="text-center">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Name</td>
+                    <td>@s.Age</td>
+                    <td>@s.DepartmentName</td>
+                    <td class="text-center">
+                        <a asp-action="Details" asp-route-id="@s.Id"
+                           class="btn btn-info btn-sm">
+                            <i class="fa fa-eye"></i>
+                        </a>
+
+                        <a asp-action="Edit" asp-route-id="@s.Id"
+                           class="btn btn-warning btn-sm">
+                            <i class="fa fa-edit"></i>
+                        </a>
+
+                        <a asp-action="Delete" asp-route-id="@s.Id"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure?')">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

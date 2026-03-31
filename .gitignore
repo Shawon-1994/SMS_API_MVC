@@ -1,0 +1,18 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build Folders
+bin/
+obj/
+
+# Visual Studio Code
+.vscode/
+
+# Others
+*.log
+*.cache
+*.DS_Store
